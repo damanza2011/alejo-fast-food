@@ -7,33 +7,30 @@ echo ====================================================================
 echo       SUBIENDO TU PROYECTO A TU REPOSITORIO GITHUB OFICIAL
 echo ====================================================================
 echo.
-echo Cuenta GitHub: https://github.com/damanza2011
 echo Repositorio Destino: https://github.com/damanza2011/alejo-fast-food-killa.git
 echo.
-
-if not exist .git (
-    echo Inicializando repositorio Git local...
-    git init
-    git branch -M main
-    git remote add origin https://github.com/damanza2011/alejo-fast-food-killa.git
-)
-
-echo Preparando archivos y confirmando cambios...
-git add .
-git commit -m "feat: lanzamiento oficial de Alejo Fast Food Killa - Cocina Oculta Barranquilla"
-
+echo [PASO OBLIGATORIO PREVIO]:
+echo Si todavia no lo has creado en la web de GitHub, entra a:
+echo https://github.com/new
+echo y crealo con el nombre: alejo-fast-food-killa (sin marcar README)
 echo.
-echo Subiendo cambios a la rama main de damanza2011...
+echo Presiona cualquier tecla cuando el repositorio ya este creado en GitHub...
+pause >nul
+
+echo Subiendo archivos y rama main...
 git push -u origin main
 
 echo.
 echo ====================================================================
 if %ERRORLEVEL% EQU 0 (
-    echo [EXITO] Archivos subidos exitosamente a GitHub!
-    echo Ya puedes vincularlo o desplegarlo en Vercel con la cuenta adso-tic.
+    echo [EXITO TOTAL] Tu proyecto ya esta en tu GitHub:
+    echo https://github.com/damanza2011/alejo-fast-food-killa
+    echo.
+    echo Ahora solo entra a: https://vercel.com/adso-tic
+    echo Haz clic en "Add New..." - "Project" - "Import" y "Deploy".
 ) else (
-    echo Si es la primera vez, asegurate de haber creado el repositorio vacio:
-    echo "alejo-fast-food-killa" en tu cuenta: https://github.com/new
+    echo Hubo un inconveniente. Revisa si GitHub te pidio autenticacion en el navegador
+    echo o confirma que el repositorio este creado en: https://github.com/damanza2011/alejo-fast-food-killa
 )
 echo ====================================================================
 echo.
