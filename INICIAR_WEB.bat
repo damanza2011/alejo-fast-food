@@ -12,6 +12,6 @@ echo Iniciando servidor local en el puerto 3020...
 echo.
 
 start "" "http://localhost:3020"
-node server.js
+node local-server.js
 
 pause
