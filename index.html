@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALEJO FAST FOOD KILLA | Cocina Oculta de Alta Calidad</title>
+  <meta name="description" content="Comidas rápidas en Barranquilla preparadas por cocinero de profesión. Salchipapas salvajes, perros nojoda, hamburguesas gourmet y chuzos desgranados. Pedidos a domicilio y cocina oculta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <header class="top-announcement">
+    <div class="announcement-content">
+      <span>🔥 <strong>COCINA OCULTA ACTIVA</strong> · Domicilios en Barranquilla y Recogida en Cocina · WhatsApp: <strong>300 947 7864</strong></span>
+    </div>
+  </header>
+
+  <!-- Main Hero Brand Navigation -->
+  <section class="brand-hero">
+    <div class="container hero-container">
+      <div class="hero-brand-card">
+        <div class="hero-badge-row">
+          <span class="status-pill open-pill">🟢 Abierto · Despachando Caliente</span>
+          <span class="chef-pill">👨‍🍳 Chef Profesional: Alejo</span>
+          <span class="location-pill">📍 Barranquilla, Atlántico</span>
+        </div>
+
+        <h1 class="brand-title">ALEJO <span class="highlight-killa">FAST FOOD</span> KILLA</h1>
+        <p class="brand-tagline">Comidas rápidas callejeras elevadas con técnica de cocina profesional, salsas maestras de la casa y carnes seleccionadas al carbón.</p>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-val">30-45 min</span>
+            <span class="metric-label">Tiempo Domicilio</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val">100% Artesanal</span>
+            <span class="metric-label">Tártara & Piña Propia</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val">4.9 ★★★★★</span>
+            <span class="metric-label">+1.500 Clientes Killa</span>
+          </div>
+        </div>
+
+        <!-- Call to Actions -->
+        <div class="delivery-channels">
+          <button class="btn btn-primary" onclick="openCartDrawer()">
+            🛍️ Ver Carrito / Hacer Pedido (<span id="cartCountBadge">0</span>)
+          </button>
+          <a href="https://wa.me/573009477864?text=%C2%A1Hola%20Chef%20Alejo!%20Quiero%20hacer%20un%20pedido%20directo%20a%20tu%20cocina%20oculta%20de%20comidas%20r%C3%A1pidas." target="_blank" class="btn btn-whatsapp">
+            <span class="btn-icon">💬</span> WhatsApp Directo
+          </a>
+          <a href="https://www.rappi.com.co/" target="_blank" class="btn btn-rappi">
+            <span class="btn-icon">🛵</span> Rappi
+          </a>
+          <a href="https://www.didiglobal.com/co/food" target="_blank" class="btn btn-didi">
+            <span class="btn-icon">🍔</span> DiDi Food
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Filter Navigation & Search -->
+  <nav class="sticky-nav" id="menuNav">
+    <div class="container nav-content">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar salchipapa, perro nojoda, desgranado, hamburguesa..." oninput="filterProducts()">
+      </div>
+
+      <div class="categories-scroll" id="categoryTabs">
+        <button class="cat-pill active" onclick="setCategory('all')">🔥 Todo el Menú</button>
+        <button class="cat-pill" onclick="setCategory('mas-vendidos')">⭐ Más Vendidos</button>
+        <button class="cat-pill" onclick="setCategory('salchipapas')">🍟 Salchipapas Salvajes</button>
+        <button class="cat-pill" onclick="setCategory('perros')">🌭 Perros & Nojoda</button>
+        <button class="cat-pill" onclick="setCategory('hamburguesas')">🍔 Hamburguesas Chef</button>
+        <button class="cat-pill" onclick="setCategory('chuzos')">🌽 Chuzos Desgranados</button>
+        <button class="cat-pill" onclick="setCategory('patacones')">🍌 Patacones & Mazorcas</button>
+        <button class="cat-pill" onclick="setCategory('bebidas')">🥤 Bebidas & Cervezas</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Catalog Content -->
+  <main class="container catalog-main">
+    <div class="section-header">
+      <div>
+        <h2 id="currentCategoryTitle" class="section-title">Nuestra Carta de Especialidades</h2>
+        <p class="section-desc">Selecciona tu plato y personalízalo con adicionales, gratinados y salsas especiales del Chef Alejo.</p>
+      </div>
+      <div class="filter-count">
+        Mostrando <span id="visibleCount">0</span> delicias
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Generated via app.js -->
+    </div>
+  </main>
+
+  <!-- Floating Mobile Cart Button -->
+  <div class="floating-mobile-bar" id="mobileActionBar">
+    <button class="floating-cart-btn" onclick="openCartDrawer()">
+      <div class="fc-left">
+        <span class="fc-badge" id="mobileCartCount">0</span>
+        <span class="fc-text">Mi Pedido</span>
+      </div>
+      <div class="fc-right">
+        <span class="fc-total" id="mobileCartTotal">$0</span>
+        <span class="fc-arrow">➔</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Customization Modal (Plato Modal) -->
+  <div class="modal-overlay" id="productModal" onclick="closeModalOnOverlay(event)">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      
+      <div class="modal-header-image" id="modalImgContainer">
+        <img id="modalProductImg" src="" alt="Producto">
+        <div class="modal-tag-pill" id="modalTagPill">Especialidad Chef</div>
+      </div>
+
+      <div class="modal-body">
+        <h3 id="modalProductName" class="modal-title">Nombre del Producto</h3>
+        <p id="modalProductDesc" class="modal-desc">Descripción completa con ingredientes.</p>
+        <div class="modal-base-price">Precio Base: <strong id="modalBasePriceDisplay">$0</strong></div>
+
+        <!-- Adicionales del Chef -->
+        <div class="modal-section">
+          <h4 class="modal-sec-title">✨ Adicionales Disponibles (Opcionales)</h4>
+          <div class="options-group" id="adicionalesContainer">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Preferencia de Salsas -->
+        <div class="modal-section">
+          <h4 class="modal-sec-title">🥣 Salsas de la Casa del Chef Alejo</h4>
+          <div class="chips-group" id="salsasContainer">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Instrucciones especiales -->
+        <div class="modal-section">
+          <h4 class="modal-sec-title">📝 Notas Especiales para la Cocina</h4>
+          <div class="quick-notes-row">
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Sin cebolla')">Sin cebolla</button>
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full tártara')">Full tártara</button>
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full queso costeño')">Full queso costeño</button>
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Salsas aparte')">Salsas aparte</button>
+          </div>
+          <textarea id="modalSpecialNotes" placeholder="Ej: Por favor bien tostadita la tocineta, o especificar algo para el Chef..."></textarea>
+        </div>
+
+        <!-- Stepper and Add Button -->
+        <div class="modal-footer-sticky">
+          <div class="stepper">
+            <button type="button" onclick="changeModalQty(-1)">−</button>
+            <span id="modalQtyDisplay">1</span>
+            <button type="button" onclick="changeModalQty(1)">+</button>
+          </div>
+          <button type="button" class="btn btn-add-modal" onclick="confirmAddToCart()">
+            Agregar al Pedido · <span id="modalTotalCalc">$0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer (Lateral) -->
+  <div class="drawer-overlay" id="cartDrawerOverlay" onclick="closeCartOnOverlay(event)">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <div>
+          <h3>🛒 Tu Pedido · Cocina Oculta</h3>
+          <p class="drawer-subtitle">Alejo Fast Food Killa</p>
+        </div>
+        <button class="drawer-close" onclick="closeCartDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="drawer-footer" id="cartFooter">
+        <!-- Delivery Mode Selector -->
+        <div class="delivery-mode-box">
+          <label class="radio-tab">
+            <input type="radio" name="orderType" value="delivery" checked onchange="updateDeliveryCalc()">
+            <span>🛵 Domicilio en Barranquilla</span>
+          </label>
+          <label class="radio-tab">
+            <input type="radio" name="orderType" value="pickup" onchange="updateDeliveryCalc()">
+            <span>🥡 Recoger en Cocina Oculta</span>
+          </label>
+        </div>
+
+        <!-- Neighborhood selector for delivery -->
+        <div id="neighborhoodSection" class="neighborhood-box">
+          <label for="neighborhoodSelect">Tu Barrio en Barranquilla:</label>
+          <select id="neighborhoodSelect" onchange="updateDeliveryCalc()">
+            <option value="5000" data-name="Villa Carolina">Villa Carolina ($5.000 - 30 min)</option>
+            <option value="5000" data-name="Riomar / Altos de Riomar">Riomar / Altos de Riomar ($5.000 - 30 min)</option>
+            <option value="5000" data-name="La Pradera">La Pradera ($5.000 - 30 min)</option>
+            <option value="6000" data-name="El Silencio">El Silencio ($6.000 - 35 min)</option>
+            <option value="6000" data-name="Los Olivos">Los Olivos ($6.000 - 35 min)</option>
+            <option value="6000" data-name="El Pueblo">El Pueblo ($6.000 - 35 min)</option>
+            <option value="6000" data-name="Las Estrellas">Las Estrellas ($6.000 - 35 min)</option>
+            <option value="6000" data-name="Miramar / Villa Santos">Miramar / Villa Santos ($6.000 - 35 min)</option>
+            <option value="7000" data-name="Boston / El Recreo">Boston / El Recreo ($7.000 - 40 min)</option>
+            <option value="7000" data-name="Alto Prado / El Golf">Alto Prado / El Golf ($7.000 - 40 min)</option>
+            <option value="7000" data-name="San Felipe / Los Andes">San Felipe / Los Andes ($7.000 - 40 min)</option>
+            <option value="8000" data-name="Ciudadela 20 de Julio">Ciudadela 20 de Julio ($8.000 - 45 min)</option>
+            <option value="9000" data-name="Soledad Metropolitana">Soledad Metropolitana ($9.000 - 50 min)</option>
+            <option value="7000" data-name="Gran Malecón / Puerta de Oro">Gran Malecón / Puerta de Oro ($7.000 - 35 min)</option>
+            <option value="6000" data-name="Otro Barrio (Barranquilla)">Otro Barrio en Barranquilla ($6.000 aprox)</option>
+          </select>
+        </div>
+
+        <!-- Customer inputs -->
+        <div class="customer-fields">
+          <input type="text" id="custName" placeholder="Tu Nombre completo *" required>
+          <input type="text" id="custAddress" placeholder="Dirección exacta o Torre/Apto *">
+          <select id="custPayment">
+            <option value="Transferencia Nequi">📱 Nequi (300 947 7864)</option>
+            <option value="Transferencia Daviplata">📱 Daviplata (300 947 7864)</option>
+            <option value="Efectivo Contraentrega">💵 Efectivo (Pagas al recibir)</option>
+            <option value="Datáfono Tarjeta">💳 Datáfono contraentrega (Tarjeta débito/crédito)</option>
+          </select>
+        </div>
+
+        <!-- Totals summary -->
+        <div class="cart-totals">
+          <div class="tot-row">
+            <span>Subtotal de Platos:</span>
+            <strong id="cartSubtotalVal">$0</strong>
+          </div>
+          <div class="tot-row" id="deliveryFeeRow">
+            <span>Tarifa de Domicilio:</span>
+            <strong id="cartDeliveryVal">$5.000</strong>
+          </div>
+          <div class="tot-row total-highlight">
+            <span>TOTAL A PAGAR:</span>
+            <strong id="cartGrandTotalVal">$0</strong>
+          </div>
+        </div>
+
+        <!-- WhatsApp Checkout Action -->
+        <button class="btn btn-whatsapp-checkout" onclick="sendOrderToWhatsApp()">
+          <span class="btn-icon">🚀</span> Enviar Pedido a WhatsApp del Chef
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-col">
+        <h3>ALEJO FAST FOOD KILLA</h3>
+        <p>Especialista en comidas rápidas caribeñas. Cocina oculta certificada en Barranquilla con despacho a toda el área metropolitana.</p>
+        <p class="schedule-text">🕒 Horario: Martes a Domingo: 5:00 PM – 12:00 AM (Medianoche)</p>
+      </div>
+      <div class="footer-col">
+        <h4>Canales Oficiales</h4>
+        <ul>
+          <li>📲 WhatsApp Pedidos: <strong>300 947 7864</strong></li>
+          <li>📍 Sede Central: Cocina Oculta Barranquilla</li>
+          <li>🛵 Domicilios propios y plataformas aliadas (Rappi & DiDi Food)</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Garantía de Sabor</h4>
+        <p>Queso costeño de primera calidad, tocineta ahumada al vacío, salchicha manguera nojoda y salsas artesanales preparadas a diario por el Chef Alejo.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ALEJO FAST FOOD KILLA. Todos los derechos reservados. Desarrollado con las mejores prácticas de programación.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

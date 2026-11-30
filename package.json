@@ -1,0 +1,21 @@
+{
+  "name": "alejo-fast-food-killa",
+  "version": "1.0.0",
+  "description": "Plataforma web de pedidos para Cocina Oculta - Alejo Fast Food Killa (Barranquilla)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "comidas-rapidas",
+    "barranquilla",
+    "cocina-oculta",
+    "salchipapas",
+    "hamburguesas",
+    "perros-calientes",
+    "chuzos-desgranados"
+  ],
+  "author": "Daniel Manzanera Salcedo (damanza2011)",
+  "license": "Proprietary"
+}
