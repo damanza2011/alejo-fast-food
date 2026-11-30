@@ -1,21 +1,1106 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALEJO FAST FOOD KILLA | Cocina Oculta de Alta Calidad</title>
-  <meta name="description" content="Comidas rápidas en Barranquilla preparadas por cocinero de profesión. Salchipapas salvajes, perros nojoda, hamburguesas gourmet y chuzos desgranados. Pedidos a domicilio y cocina oculta.">
+  <meta name="description" content="Comidas rÃ¡pidas en Barranquilla preparadas por cocinero de profesiÃ³n. Salchipapas salvajes, perros nojoda, hamburguesas gourmet y chuzos desgranados. Pedidos a domicilio y cocina oculta.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+:root {
+  --bg-main: #0a0c10;
+  --bg-card: #14171f;
+  --bg-card-hover: #1c212c;
+  --bg-modal: #181c25;
+  --border-subtle: #262c3b;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent-gold: #ffb703;
+  --accent-orange: #fb8500;
+  --accent-red: #e63946;
+  --accent-green: #2ec4b6;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 20px rgba(251, 133, 0, 0.25);
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* Typography Headings */
+h1, h2, h3, h4, .brand-title {
+  font-family: 'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Announcement */
+.top-announcement {
+  background: linear-gradient(90deg, #b91c1c, #d97706);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Brand Hero */
+.brand-hero {
+  padding: 40px 0 25px;
+  background: radial-gradient(circle at 50% 10%, rgba(251, 133, 0, 0.15) 0%, rgba(10, 12, 16, 0) 70%);
+}
+
+.hero-brand-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 35px 30px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-brand-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-orange));
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.status-pill, .chef-pill, .location-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.open-pill {
+  background: rgba(46, 196, 182, 0.15);
+  color: #2ec4b6;
+  border: 1px solid rgba(46, 196, 182, 0.3);
+}
+
+.chef-pill {
+  background: rgba(255, 183, 3, 0.15);
+  color: var(--accent-gold);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+}
+
+.location-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.brand-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.highlight-killa {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange), var(--accent-red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-tagline {
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 25px;
+  font-size: 1.05rem;
+}
+
+.hero-metrics {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 28px;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-val {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--accent-gold);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border-subtle);
+}
+
+/* Delivery Channels Buttons */
+.delivery-channels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(251, 133, 0, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(251, 133, 0, 0.5);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #0b2212;
+}
+
+.btn-whatsapp:hover {
+  background: #20ba5a;
+  transform: translateY(-2px);
+}
+
+.btn-rappi {
+  background: #ff441f;
+  color: #fff;
+}
+
+.btn-rappi:hover {
+  background: #e83815;
+  transform: translateY(-2px);
+}
+
+.btn-didi {
+  background: #ff7d00;
+  color: #fff;
+}
+
+.btn-didi:hover {
+  background: #e66f00;
+  transform: translateY(-2px);
+}
+
+/* Sticky Navigation & Search */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(10, 12, 16, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+}
+
+.nav-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px 12px 42px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.search-box input:focus {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 10px rgba(251, 133, 0, 0.25);
+}
+
+.categories-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.categories-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.categories-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+.cat-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cat-pill:hover {
+  color: #fff;
+  border-color: var(--accent-gold);
+}
+
+.cat-pill.active {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(251, 133, 0, 0.3);
+}
+
+/* Catalog Main */
+.catalog-main {
+  padding: 30px 20px 40px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.filter-count {
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  background: rgba(255, 183, 3, 0.1);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 183, 3, 0.2);
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 133, 0, 0.4);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.card-image-box {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: linear-gradient(135deg, #1f2430 0%, #2c1a17 50%, #161922 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.product-card:hover .card-image-box img {
+  transform: scale(1.05);
+}
+
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.card-badge.gold {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  color: #111;
+}
+
+.card-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.card-price {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-card-action {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.btn-card-action:hover {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Floating Mobile Action Bar */
+.floating-mobile-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  display: none;
+}
+
+.floating-cart-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 8px 30px rgba(251, 133, 0, 0.45);
+  cursor: pointer;
+}
+
+.fc-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fc-badge {
+  background: #fff;
+  color: var(--accent-red);
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.fc-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Modal Window */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-dialog {
+  background: var(--bg-modal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-header-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+.modal-header-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-tag-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.modal-body {
+  padding: 22px;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.modal-base-price {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: var(--text-main);
+}
+
+.modal-base-price strong {
+  color: var(--accent-gold);
+}
+
+.modal-section {
+  margin-bottom: 20px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+.modal-sec-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.option-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(251, 133, 0, 0.4);
+}
+
+.option-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-left input[type="checkbox"] {
+  accent-color: var(--accent-orange);
+  width: 16px;
+  height: 16px;
+}
+
+.option-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.salsa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.salsa-chip input {
+  accent-color: var(--accent-gold);
+}
+
+.quick-notes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.quick-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quick-chip.selected {
+  background: var(--accent-orange);
+  color: #fff;
+  border-color: transparent;
+}
+
+textarea#modalSpecialNotes {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  color: #fff;
+  font-size: 0.85rem;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+}
+
+.modal-footer-sticky {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 18px;
+  margin-top: 15px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stepper button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+}
+
+.stepper span {
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+.btn-add-modal {
+  flex-grow: 1;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  color: #fff;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Cart Drawer */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 120;
+  display: none;
+  justify-content: flex-end;
+}
+
+.cart-drawer {
+  background: var(--bg-modal);
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.6);
+  animation: drawerSlide 0.3s ease;
+}
+
+@keyframes drawerSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.drawer-subtitle {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.drawer-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.empty-cart-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 50px 20px;
+}
+
+.cart-item-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.cic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.cic-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.cic-price {
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.cic-details {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cic-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cic-delete {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.drawer-footer {
+  padding: 18px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: #12151c;
+}
+
+.delivery-mode-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.radio-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.radio-tab input {
+  accent-color: var(--accent-orange);
+}
+
+.neighborhood-box {
+  margin-bottom: 12px;
+}
+
+.neighborhood-box label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.neighborhood-box select, .customer-fields select, .customer-fields input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  color: #fff;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  outline: none;
+}
+
+.cart-totals {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+  margin-bottom: 14px;
+}
+
+.tot-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.tot-row.total-highlight {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.tot-row.total-highlight strong {
+  color: var(--accent-gold);
+}
+
+.btn-whatsapp-checkout {
+  width: 100%;
+  background: #25d366;
+  color: #0b2212;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.btn-whatsapp-checkout:hover {
+  background: #20ba5a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+}
+
+/* Site Footer */
+.site-footer {
+  background: #090b0e;
+  border-top: 1px solid var(--border-subtle);
+  padding: 40px 0 20px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-col h3, .footer-col h4 {
+  margin-bottom: 12px;
+}
+
+.footer-col h3 {
+  color: var(--accent-gold);
+}
+
+.footer-col p, .footer-col ul {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .brand-title {
+    font-size: 2.1rem;
+  }
+  .hero-brand-card {
+    padding: 24px 16px;
+  }
+  .hero-metrics {
+    display: none;
+  }
+  .floating-mobile-bar {
+    display: block;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
 </head>
 <body>
 
   <!-- Top Announcement Bar -->
   <header class="top-announcement">
     <div class="announcement-content">
-      <span>🔥 <strong>COCINA OCULTA ACTIVA</strong> · Domicilios en Barranquilla y Recogida en Cocina · WhatsApp: <strong>300 947 7864</strong></span>
+      <span>ðŸ”¥ <strong>COCINA OCULTA ACTIVA</strong> Â· Domicilios en Barranquilla y Recogida en Cocina Â· WhatsApp: <strong>300 947 7864</strong></span>
     </div>
   </header>
 
@@ -24,13 +1109,13 @@
     <div class="container hero-container">
       <div class="hero-brand-card">
         <div class="hero-badge-row">
-          <span class="status-pill open-pill">🟢 Abierto · Despachando Caliente</span>
-          <span class="chef-pill">👨‍🍳 Chef Profesional: Alejo</span>
-          <span class="location-pill">📍 Barranquilla, Atlántico</span>
+          <span class="status-pill open-pill">ðŸŸ¢ Abierto Â· Despachando Caliente</span>
+          <span class="chef-pill">ðŸ‘¨â€ðŸ³ Chef Profesional: Alejo</span>
+          <span class="location-pill">ðŸ“ Barranquilla, AtlÃ¡ntico</span>
         </div>
 
         <h1 class="brand-title">ALEJO <span class="highlight-killa">FAST FOOD</span> KILLA</h1>
-        <p class="brand-tagline">Comidas rápidas callejeras elevadas con técnica de cocina profesional, salsas maestras de la casa y carnes seleccionadas al carbón.</p>
+        <p class="brand-tagline">Comidas rÃ¡pidas callejeras elevadas con tÃ©cnica de cocina profesional, salsas maestras de la casa y carnes seleccionadas al carbÃ³n.</p>
 
         <div class="hero-metrics">
           <div class="metric-item">
@@ -40,11 +1125,11 @@
           <div class="metric-divider"></div>
           <div class="metric-item">
             <span class="metric-val">100% Artesanal</span>
-            <span class="metric-label">Tártara & Piña Propia</span>
+            <span class="metric-label">TÃ¡rtara & PiÃ±a Propia</span>
           </div>
           <div class="metric-divider"></div>
           <div class="metric-item">
-            <span class="metric-val">4.9 ★★★★★</span>
+            <span class="metric-val">4.9 â˜…â˜…â˜…â˜…â˜…</span>
             <span class="metric-label">+1.500 Clientes Killa</span>
           </div>
         </div>
@@ -52,16 +1137,16 @@
         <!-- Call to Actions -->
         <div class="delivery-channels">
           <button class="btn btn-primary" onclick="openCartDrawer()">
-            🛍️ Ver Carrito / Hacer Pedido (<span id="cartCountBadge">0</span>)
+            ðŸ›ï¸ Ver Carrito / Hacer Pedido (<span id="cartCountBadge">0</span>)
           </button>
           <a href="https://wa.me/573009477864?text=%C2%A1Hola%20Chef%20Alejo!%20Quiero%20hacer%20un%20pedido%20directo%20a%20tu%20cocina%20oculta%20de%20comidas%20r%C3%A1pidas." target="_blank" class="btn btn-whatsapp">
-            <span class="btn-icon">💬</span> WhatsApp Directo
+            <span class="btn-icon">ðŸ’¬</span> WhatsApp Directo
           </a>
           <a href="https://www.rappi.com.co/" target="_blank" class="btn btn-rappi">
-            <span class="btn-icon">🛵</span> Rappi
+            <span class="btn-icon">ðŸ›µ</span> Rappi
           </a>
           <a href="https://www.didiglobal.com/co/food" target="_blank" class="btn btn-didi">
-            <span class="btn-icon">🍔</span> DiDi Food
+            <span class="btn-icon">ðŸ”</span> DiDi Food
           </a>
         </div>
       </div>
@@ -72,19 +1157,19 @@
   <nav class="sticky-nav" id="menuNav">
     <div class="container nav-content">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon">ðŸ”</span>
         <input type="text" id="searchInput" placeholder="Buscar salchipapa, perro nojoda, desgranado, hamburguesa..." oninput="filterProducts()">
       </div>
 
       <div class="categories-scroll" id="categoryTabs">
-        <button class="cat-pill active" onclick="setCategory('all')">🔥 Todo el Menú</button>
-        <button class="cat-pill" onclick="setCategory('mas-vendidos')">⭐ Más Vendidos</button>
-        <button class="cat-pill" onclick="setCategory('salchipapas')">🍟 Salchipapas Salvajes</button>
-        <button class="cat-pill" onclick="setCategory('perros')">🌭 Perros & Nojoda</button>
-        <button class="cat-pill" onclick="setCategory('hamburguesas')">🍔 Hamburguesas Chef</button>
-        <button class="cat-pill" onclick="setCategory('chuzos')">🌽 Chuzos Desgranados</button>
-        <button class="cat-pill" onclick="setCategory('patacones')">🍌 Patacones & Mazorcas</button>
-        <button class="cat-pill" onclick="setCategory('bebidas')">🥤 Bebidas & Cervezas</button>
+        <button class="cat-pill active" onclick="setCategory('all')">ðŸ”¥ Todo el MenÃº</button>
+        <button class="cat-pill" onclick="setCategory('mas-vendidos')">â­ MÃ¡s Vendidos</button>
+        <button class="cat-pill" onclick="setCategory('salchipapas')">ðŸŸ Salchipapas Salvajes</button>
+        <button class="cat-pill" onclick="setCategory('perros')">ðŸŒ­ Perros & Nojoda</button>
+        <button class="cat-pill" onclick="setCategory('hamburguesas')">ðŸ” Hamburguesas Chef</button>
+        <button class="cat-pill" onclick="setCategory('chuzos')">ðŸŒ½ Chuzos Desgranados</button>
+        <button class="cat-pill" onclick="setCategory('patacones')">ðŸŒ Patacones & Mazorcas</button>
+        <button class="cat-pill" onclick="setCategory('bebidas')">ðŸ¥¤ Bebidas & Cervezas</button>
       </div>
     </div>
   </nav>
@@ -94,7 +1179,7 @@
     <div class="section-header">
       <div>
         <h2 id="currentCategoryTitle" class="section-title">Nuestra Carta de Especialidades</h2>
-        <p class="section-desc">Selecciona tu plato y personalízalo con adicionales, gratinados y salsas especiales del Chef Alejo.</p>
+        <p class="section-desc">Selecciona tu plato y personalÃ­zalo con adicionales, gratinados y salsas especiales del Chef Alejo.</p>
       </div>
       <div class="filter-count">
         Mostrando <span id="visibleCount">0</span> delicias
@@ -116,7 +1201,7 @@
       </div>
       <div class="fc-right">
         <span class="fc-total" id="mobileCartTotal">$0</span>
-        <span class="fc-arrow">➔</span>
+        <span class="fc-arrow">âž”</span>
       </div>
     </button>
   </div>
@@ -124,7 +1209,7 @@
   <!-- Customization Modal (Plato Modal) -->
   <div class="modal-overlay" id="productModal" onclick="closeModalOnOverlay(event)">
     <div class="modal-dialog">
-      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <button class="modal-close" onclick="closeProductModal()">âœ•</button>
       
       <div class="modal-header-image" id="modalImgContainer">
         <img id="modalProductImg" src="" alt="Producto">
@@ -133,12 +1218,12 @@
 
       <div class="modal-body">
         <h3 id="modalProductName" class="modal-title">Nombre del Producto</h3>
-        <p id="modalProductDesc" class="modal-desc">Descripción completa con ingredientes.</p>
+        <p id="modalProductDesc" class="modal-desc">DescripciÃ³n completa con ingredientes.</p>
         <div class="modal-base-price">Precio Base: <strong id="modalBasePriceDisplay">$0</strong></div>
 
         <!-- Adicionales del Chef -->
         <div class="modal-section">
-          <h4 class="modal-sec-title">✨ Adicionales Disponibles (Opcionales)</h4>
+          <h4 class="modal-sec-title">âœ¨ Adicionales Disponibles (Opcionales)</h4>
           <div class="options-group" id="adicionalesContainer">
             <!-- Rendered by JS -->
           </div>
@@ -146,7 +1231,7 @@
 
         <!-- Preferencia de Salsas -->
         <div class="modal-section">
-          <h4 class="modal-sec-title">🥣 Salsas de la Casa del Chef Alejo</h4>
+          <h4 class="modal-sec-title">ðŸ¥£ Salsas de la Casa del Chef Alejo</h4>
           <div class="chips-group" id="salsasContainer">
             <!-- Rendered by JS -->
           </div>
@@ -154,11 +1239,11 @@
 
         <!-- Instrucciones especiales -->
         <div class="modal-section">
-          <h4 class="modal-sec-title">📝 Notas Especiales para la Cocina</h4>
+          <h4 class="modal-sec-title">ðŸ“ Notas Especiales para la Cocina</h4>
           <div class="quick-notes-row">
             <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Sin cebolla')">Sin cebolla</button>
-            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full tártara')">Full tártara</button>
-            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full queso costeño')">Full queso costeño</button>
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full tÃ¡rtara')">Full tÃ¡rtara</button>
+            <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Full queso costeÃ±o')">Full queso costeÃ±o</button>
             <button type="button" class="quick-chip" onclick="toggleQuickNote(this, 'Salsas aparte')">Salsas aparte</button>
           </div>
           <textarea id="modalSpecialNotes" placeholder="Ej: Por favor bien tostadita la tocineta, o especificar algo para el Chef..."></textarea>
@@ -167,12 +1252,12 @@
         <!-- Stepper and Add Button -->
         <div class="modal-footer-sticky">
           <div class="stepper">
-            <button type="button" onclick="changeModalQty(-1)">−</button>
+            <button type="button" onclick="changeModalQty(-1)">âˆ’</button>
             <span id="modalQtyDisplay">1</span>
             <button type="button" onclick="changeModalQty(1)">+</button>
           </div>
           <button type="button" class="btn btn-add-modal" onclick="confirmAddToCart()">
-            Agregar al Pedido · <span id="modalTotalCalc">$0</span>
+            Agregar al Pedido Â· <span id="modalTotalCalc">$0</span>
           </button>
         </div>
       </div>
@@ -184,10 +1269,10 @@
     <div class="cart-drawer">
       <div class="drawer-header">
         <div>
-          <h3>🛒 Tu Pedido · Cocina Oculta</h3>
+          <h3>ðŸ›’ Tu Pedido Â· Cocina Oculta</h3>
           <p class="drawer-subtitle">Alejo Fast Food Killa</p>
         </div>
-        <button class="drawer-close" onclick="closeCartDrawer()">✕</button>
+        <button class="drawer-close" onclick="closeCartDrawer()">âœ•</button>
       </div>
 
       <div class="drawer-body" id="cartItemsList">
@@ -199,11 +1284,11 @@
         <div class="delivery-mode-box">
           <label class="radio-tab">
             <input type="radio" name="orderType" value="delivery" checked onchange="updateDeliveryCalc()">
-            <span>🛵 Domicilio en Barranquilla</span>
+            <span>ðŸ›µ Domicilio en Barranquilla</span>
           </label>
           <label class="radio-tab">
             <input type="radio" name="orderType" value="pickup" onchange="updateDeliveryCalc()">
-            <span>🥡 Recoger en Cocina Oculta</span>
+            <span>ðŸ¥¡ Recoger en Cocina Oculta</span>
           </label>
         </div>
 
@@ -224,7 +1309,7 @@
             <option value="7000" data-name="San Felipe / Los Andes">San Felipe / Los Andes ($7.000 - 40 min)</option>
             <option value="8000" data-name="Ciudadela 20 de Julio">Ciudadela 20 de Julio ($8.000 - 45 min)</option>
             <option value="9000" data-name="Soledad Metropolitana">Soledad Metropolitana ($9.000 - 50 min)</option>
-            <option value="7000" data-name="Gran Malecón / Puerta de Oro">Gran Malecón / Puerta de Oro ($7.000 - 35 min)</option>
+            <option value="7000" data-name="Gran MalecÃ³n / Puerta de Oro">Gran MalecÃ³n / Puerta de Oro ($7.000 - 35 min)</option>
             <option value="6000" data-name="Otro Barrio (Barranquilla)">Otro Barrio en Barranquilla ($6.000 aprox)</option>
           </select>
         </div>
@@ -232,12 +1317,12 @@
         <!-- Customer inputs -->
         <div class="customer-fields">
           <input type="text" id="custName" placeholder="Tu Nombre completo *" required>
-          <input type="text" id="custAddress" placeholder="Dirección exacta o Torre/Apto *">
+          <input type="text" id="custAddress" placeholder="DirecciÃ³n exacta o Torre/Apto *">
           <select id="custPayment">
-            <option value="Transferencia Nequi">📱 Nequi (300 947 7864)</option>
-            <option value="Transferencia Daviplata">📱 Daviplata (300 947 7864)</option>
-            <option value="Efectivo Contraentrega">💵 Efectivo (Pagas al recibir)</option>
-            <option value="Datáfono Tarjeta">💳 Datáfono contraentrega (Tarjeta débito/crédito)</option>
+            <option value="Transferencia Nequi">ðŸ“± Nequi (300 947 7864)</option>
+            <option value="Transferencia Daviplata">ðŸ“± Daviplata (300 947 7864)</option>
+            <option value="Efectivo Contraentrega">ðŸ’µ Efectivo (Pagas al recibir)</option>
+            <option value="DatÃ¡fono Tarjeta">ðŸ’³ DatÃ¡fono contraentrega (Tarjeta dÃ©bito/crÃ©dito)</option>
           </select>
         </div>
 
@@ -259,7 +1344,7 @@
 
         <!-- WhatsApp Checkout Action -->
         <button class="btn btn-whatsapp-checkout" onclick="sendOrderToWhatsApp()">
-          <span class="btn-icon">🚀</span> Enviar Pedido a WhatsApp del Chef
+          <span class="btn-icon">ðŸš€</span> Enviar Pedido a WhatsApp del Chef
         </button>
       </div>
     </div>
@@ -270,27 +1355,651 @@
     <div class="container footer-content">
       <div class="footer-col">
         <h3>ALEJO FAST FOOD KILLA</h3>
-        <p>Especialista en comidas rápidas caribeñas. Cocina oculta certificada en Barranquilla con despacho a toda el área metropolitana.</p>
-        <p class="schedule-text">🕒 Horario: Martes a Domingo: 5:00 PM – 12:00 AM (Medianoche)</p>
+        <p>Especialista en comidas rÃ¡pidas caribeÃ±as. Cocina oculta certificada en Barranquilla con despacho a toda el Ã¡rea metropolitana.</p>
+        <p class="schedule-text">ðŸ•’ Horario: Martes a Domingo: 5:00 PM â€“ 12:00 AM (Medianoche)</p>
       </div>
       <div class="footer-col">
         <h4>Canales Oficiales</h4>
         <ul>
-          <li>📲 WhatsApp Pedidos: <strong>300 947 7864</strong></li>
-          <li>📍 Sede Central: Cocina Oculta Barranquilla</li>
-          <li>🛵 Domicilios propios y plataformas aliadas (Rappi & DiDi Food)</li>
+          <li>ðŸ“² WhatsApp Pedidos: <strong>300 947 7864</strong></li>
+          <li>ðŸ“ Sede Central: Cocina Oculta Barranquilla</li>
+          <li>ðŸ›µ Domicilios propios y plataformas aliadas (Rappi & DiDi Food)</li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Garantía de Sabor</h4>
-        <p>Queso costeño de primera calidad, tocineta ahumada al vacío, salchicha manguera nojoda y salsas artesanales preparadas a diario por el Chef Alejo.</p>
+        <h4>GarantÃ­a de Sabor</h4>
+        <p>Queso costeÃ±o de primera calidad, tocineta ahumada al vacÃ­o, salchicha manguera nojoda y salsas artesanales preparadas a diario por el Chef Alejo.</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 ALEJO FAST FOOD KILLA. Todos los derechos reservados. Desarrollado con las mejores prácticas de programación.</p>
+      <p>Â© 2026 ALEJO FAST FOOD KILLA. Todos los derechos reservados. Desarrollado con las mejores prÃ¡cticas de programaciÃ³n.</p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+// ALEJO FAST FOOD KILLA - Motor Interactivo y LÃ³gica de Negocio
+// Desarrollado con las mejores prÃ¡cticas de programaciÃ³n (Modular, Reactivo, Zero-Lag)
+
+const WHATSAPP_PHONE = "573009477864";
+
+// CatÃ¡logo de Productos GastronÃ³micos de Barranquilla
+const PRODUCTS = [
+  // --- SALCHIPAPAS SALVAJES ---
+  {
+    id: "sp-1",
+    name: "Salchipapa Sencilla Tradicional",
+    category: "salchipapas",
+    badge: "ClÃ¡sico",
+    price: 16000,
+    desc: "Cama generosa de papas a la francesa crocantes, salchicha manguera tradicional seleccionada, queso costeÃ±o rallado fresco y salsas de la casa.",
+    image: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "salchipapas"]
+  },
+  {
+    id: "sp-2",
+    name: "Salchipapa Mixta CosteÃ±a",
+    category: "salchipapas",
+    badge: "â­ Popular",
+    price: 23000,
+    desc: "Papas francesas, salchicha manguera, butifarra de Soledad salteada y pechuga de pollo desmechada a la plancha, baÃ±ada en queso costeÃ±o.",
+    image: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "salchipapas"]
+  },
+  {
+    id: "sp-3",
+    name: "Salchipapa Suiza Especial",
+    category: "salchipapas",
+    badge: "Especialidad",
+    price: 25000,
+    desc: "Exclusiva salchicha suiza artesanal ahumada y dorada a la plancha, tocineta crocante, lluvia de papita ripio, abundante queso costeÃ±o y tÃ¡rtara casera.",
+    image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+    tags: ["salchipapas"]
+  },
+  {
+    id: "sp-4",
+    name: "Salchipapa Salvaje Chef Alejo",
+    category: "salchipapas",
+    badge: "ðŸ”¥ La MÃ¡s Pedida",
+    price: 30000,
+    desc: "La reina de la casa: Salchicha suiza, carne de res en cubos al carbÃ³n, pollo grillÃ©, chorizo santarrosano, tocineta ahumada y doble queso costeÃ±o fundido.",
+    image: "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "salchipapas"]
+  },
+  {
+    id: "sp-5",
+    name: "Super Salvaje Imperial (Para 2-3 Personas)",
+    category: "salchipapas",
+    badge: "ðŸ‘¥ Para Compartir",
+    price: 55000,
+    desc: "Bandeja monumental para compartir: Todas las carnes de la casa, maÃ­z tierno dulce, tocineta en trozos gruesos, gratinado especial con queso costeÃ±o.",
+    image: "https://images.unsplash.com/photo-1518013034458-30b0ee5d57b2?auto=format&fit=crop&w=600&q=80",
+    tags: ["salchipapas"]
+  },
+
+  // --- PERROS & NOJODA ---
+  {
+    id: "pr-1",
+    name: "Perro Caliente Sencillo Killa",
+    category: "perros",
+    badge: "Callejero",
+    price: 9000,
+    desc: "Pan suave al vapor, salchicha premium dorada, papita ripio crocante, queso costeÃ±o fresco y mezcla de salsa tÃ¡rtara y piÃ±a de la casa.",
+    image: "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=600&q=80",
+    tags: ["perros"]
+  },
+  {
+    id: "pr-2",
+    name: "Perro Nojoda Manguera a la Plancha",
+    category: "perros",
+    badge: "ðŸ”¥ Gigante",
+    price: 15000,
+    desc: "Salchicha manguera gigante de 30cm sellada a la plancha con cebollita caramelizada, tocineta, papita ripio y queso costeÃ±o hasta el tope.",
+    image: "https://images.unsplash.com/photo-1627054234599-4d6cbba47721?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "perros"]
+  },
+  {
+    id: "pr-3",
+    name: "Perro Suizo Gratinado del Chef",
+    category: "perros",
+    badge: "Gourmet",
+    price: 21000,
+    desc: "Pan brioche artesanal, autÃ©ntica salchicha suiza rellena de especias, tocineta ahumada, maÃ­z tierno y gratinado con queso costeÃ±o al soplete.",
+    image: "https://images.unsplash.com/photo-1612392062631-94dd85fa2dd1?auto=format&fit=crop&w=600&q=80",
+    tags: ["perros"]
+  },
+
+  // --- HAMBURGUESAS CHEF ---
+  {
+    id: "hb-1",
+    name: "Hamburguesa Artesanal ClÃ¡sica 180g",
+    category: "hamburguesas",
+    badge: "100% Res",
+    price: 24000,
+    desc: "180g de carne de res seleccionada molida a mano por el Chef Alejo, queso cheddar, tocineta, lechuga fresca, tomate, pan brioche y papas a la francesa.",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+    tags: ["hamburguesas"]
+  },
+  {
+    id: "hb-2",
+    name: "Hamburguesa Doble Carne Angus",
+    category: "hamburguesas",
+    badge: "Doble Poder",
+    price: 29000,
+    desc: "Doble carne de 150g al carbÃ³n (300g total), doble tocineta, cebolla crispy caramelizada, salsa BBQ ahumada artesanal y papas crocantes.",
+    image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "hamburguesas"]
+  },
+  {
+    id: "hb-3",
+    name: "Hamburguesa Killa Gratinada Suprema",
+    category: "hamburguesas",
+    badge: "Chef Signature",
+    price: 33000,
+    desc: "Carne angus 200g, aro de queso costeÃ±o apanado y frito, tocineta laqueada en salsa de piÃ±a caramelizada, tÃ¡rtara de la casa y pan artesanal.",
+    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+    tags: ["hamburguesas"]
+  },
+
+  // --- CHUZOS DESGRANADOS ---
+  {
+    id: "ch-1",
+    name: "Chuzo Desgranado Mixto (Pollo & Res)",
+    category: "chuzos",
+    badge: "AutÃ©ntico Killa",
+    price: 21000,
+    desc: "Generosa porciÃ³n de pechuga de pollo y punta de anca en cubos marinados, lechuga finamente picada, papita ripio, abundante queso costeÃ±o y salsas.",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+    tags: ["chuzos"]
+  },
+  {
+    id: "ch-2",
+    name: "Chuzo Desgranado Suizo",
+    category: "chuzos",
+    badge: "Recomendado",
+    price: 25000,
+    desc: "Cubos de salchicha suiza ahumada, pollo a la plancha, maÃ­z dulce tierno desgranado, papita ripio y baÃ±o completo de tÃ¡rtara y queso costeÃ±o.",
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "chuzos"]
+  },
+  {
+    id: "ch-3",
+    name: "Desgranado Salvaje Alejo Fast Food",
+    category: "chuzos",
+    badge: "ðŸ”¥ Monstruo Killa",
+    price: 29000,
+    desc: "Tres carnes (Res, Pollo y Suiza), butifarra fresca en rodajas, tocineta ahumada, maÃ­z tierno, lechuga, papita ripio y corona de queso gratinado.",
+    image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80",
+    tags: ["mas-vendidos", "chuzos"]
+  },
+
+  // --- PATACONES & MAZORCAS ---
+  {
+    id: "pt-1",
+    name: "PatacÃ³n Relleno Mixto CosteÃ±o",
+    category: "patacones",
+    badge: "Crocante",
+    price: 22000,
+    desc: "PatacÃ³n de plÃ¡tano verde gigante reciÃ©n frito, relleno con pollo desmechado, carne desmechada, queso costeÃ±o rallado y salsa tÃ¡rtara.",
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+    tags: ["patacones"]
+  },
+  {
+    id: "pt-2",
+    name: "Mazorca Desgranada Especial del Chef",
+    category: "patacones",
+    badge: "Dulce & Salado",
+    price: 26000,
+    desc: "Mazorca desgranada salteada en mantequilla con pollo en cubos, tocineta crocante, queso costeÃ±o fundido y toque de salsa de piÃ±a artesanal.",
+    image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80",
+    tags: ["patacones"]
+  },
+
+  // --- BEBIDAS & CERVEZAS ---
+  {
+    id: "bb-1",
+    name: "Coca Cola Personal 400ml (FrÃ­a)",
+    category: "bebidas",
+    badge: "Bebida",
+    price: 4000,
+    desc: "Coca Cola original bien frÃ­a en botella pet 400ml.",
+    image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80",
+    tags: ["bebidas"]
+  },
+  {
+    id: "bb-2",
+    name: "Coca Cola Familiar 1.5L",
+    category: "bebidas",
+    badge: "Familiar",
+    price: 8000,
+    desc: "Botella 1.5 litros ideal para acompaÃ±ar salchipapas salvajes y combos familiares.",
+    image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=600&q=80",
+    tags: ["bebidas"]
+  },
+  {
+    id: "bb-3",
+    name: "Cerveza Ãguila / Club Colombia Bien Helada",
+    category: "bebidas",
+    badge: "ðŸº Helada",
+    price: 6000,
+    desc: "Lata 330ml vestida de novia para el calor de Barranquilla.",
+    image: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80",
+    tags: ["bebidas"]
+  }
+];
+
+// Opciones de Adicionales Disponibles en el Modal
+const ADICIONALES_LIST = [
+  { id: "ad-gratinado", name: "Gratinado con Queso CosteÃ±o al Soplete", price: 6000 },
+  { id: "ad-tocineta", name: "PorciÃ³n de Tocineta Ahumada Gruesa", price: 6000 },
+  { id: "ad-suiza", name: "Salchicha Suiza Artesanal Adicional", price: 12000 },
+  { id: "ad-pollo", name: "PorciÃ³n de Pollo GrillÃ© en Cubos", price: 10000 },
+  { id: "ad-carne", name: "PorciÃ³n de Carne de Res al CarbÃ³n", price: 12000 },
+  { id: "ad-butifarra", name: "Butifarra SoledeÃ±a Salteada", price: 7000 },
+  { id: "ad-maiz", name: "MaÃ­z Tierno Dulce Desgranado", price: 5000 },
+  { id: "ad-queso", name: "Extra Queso CosteÃ±o Rallado Fresco", price: 5000 },
+  { id: "ad-papas", name: "PorciÃ³n de Papas Francesas Crocantes", price: 6000 }
+];
+
+// Salsas de la casa
+const SALSAS_LIST = [
+  "TÃ¡rtara Especial de la Casa (Recomendada)",
+  "Salsa de PiÃ±a Caramelizada Artesanal",
+  "Salsa Rosada ClÃ¡sica CosteÃ±a",
+  "Salsa de Ajo Suave & Hierbas",
+  "Mostaza Miel Gourmet"
+];
+
+// Estado Global de la AplicaciÃ³n
+let currentCategory = "all";
+let activeModalProduct = null;
+let modalQuantity = 1;
+let selectedQuickNotes = new Set();
+let cart = JSON.parse(localStorage.getItem("alejo_killa_cart") || "[]");
+
+// InicializaciÃ³n al Cargar el DOM
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();
+  updateCartUI();
+  updateDeliveryCalc();
+});
+
+// Renderizado de Productos con Filtros
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  const search = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+
+  let filtered = PRODUCTS.filter(prod => {
+    // Filtro de categorÃ­a
+    const matchesCat = (currentCategory === "all") ||
+      (currentCategory === "mas-vendidos" && prod.tags.includes("mas-vendidos")) ||
+      (prod.category === currentCategory);
+
+    // Filtro de bÃºsqueda
+    const matchesSearch = !search ||
+      prod.name.toLowerCase().includes(search) ||
+      prod.desc.toLowerCase().includes(search);
+
+    return matchesCat && matchesSearch;
+  });
+
+  document.getElementById("visibleCount").innerText = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+        <p style="font-size: 1.2rem; margin-bottom: 8px;">No encontramos platos con tu bÃºsqueda ðŸ”</p>
+        <p>Prueba con tÃ©rminos como "salchipapa", "suiza", "perro", "hamburguesa" o "desgranado".</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(prod => `
+    <div class="product-card" onclick="openProductModal('${prod.id}')">
+      <div class="card-image-box">
+        <span style="font-size: 3.5rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">
+          ${prod.category === 'salchipapas' ? 'ðŸŸ' : prod.category === 'perros' ? 'ðŸŒ­' : prod.category === 'hamburguesas' ? 'ðŸ”' : prod.category === 'chuzos' ? 'ðŸŒ½' : prod.category === 'patacones' ? 'ðŸŒ' : 'ðŸ¥¤'}
+        </span>
+        <img src="${prod.image}" alt="${prod.name}" loading="lazy" style="position: absolute; top:0; left:0;" onerror="this.remove()">
+        <span class="card-badge ${prod.badge.includes('La MÃ¡s') ? 'gold' : ''}">${prod.badge}</span>
+      </div>
+      <div class="card-content">
+        <div class="card-header-row">
+          <h3 class="card-title">${prod.name}</h3>
+          <span class="card-price">${prod.price.toLocaleString("es-CO")}</span>
+        </div>
+        <p class="card-desc">${prod.desc}</p>
+        <button class="btn-card-action" type="button" onclick="event.stopPropagation(); openProductModal('${prod.id}')">
+          <span>âœ¨ Personalizar & Agregar</span>
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// Selector de CategorÃ­a
+function setCategory(catKey) {
+  currentCategory = catKey;
+
+  // Actualizar botones de categorÃ­a
+  const pills = document.querySelectorAll(".cat-pill");
+  pills.forEach(p => p.classList.remove("active"));
+  event.target.classList.add("active");
+
+  const titles = {
+    "all": "Nuestra Carta de Especialidades",
+    "mas-vendidos": "â­ Los Platos MÃ¡s Vendidos de Barranquilla",
+    "salchipapas": "ðŸŸ Salchipapas Salvajes & Especiales",
+    "perros": "ðŸŒ­ Perros Calientes & Perros Nojoda",
+    "hamburguesas": "ðŸ” Hamburguesas con TÃ©cnica de Chef",
+    "chuzos": "ðŸŒ½ Chuzos Desgranados Killa",
+    "patacones": "ðŸŒ Patacones Rellenos & Mazorcas",
+    "bebidas": "ðŸ¥¤ Bebidas & Cervezas Heladas"
+  };
+  document.getElementById("currentCategoryTitle").innerText = titles[catKey] || "Carta de Especialidades";
+
+  renderProducts();
+}
+
+function filterProducts() {
+  renderProducts();
+}
+
+// LÃ³gica del Modal de PersonalizaciÃ³n (Plato Modal)
+function openProductModal(productId) {
+  const prod = PRODUCTS.find(p => p.id === productId);
+  if (!prod) return;
+
+  activeModalProduct = prod;
+  modalQuantity = 1;
+  selectedQuickNotes.clear();
+
+  document.getElementById("modalProductName").innerText = prod.name;
+  document.getElementById("modalProductDesc").innerText = prod.desc;
+  document.getElementById("modalBasePriceDisplay").innerText = `${prod.price.toLocaleString("es-CO")}`;
+  document.getElementById("modalProductImg").src = prod.image;
+  document.getElementById("modalTagPill").innerText = prod.badge;
+  document.getElementById("modalQtyDisplay").innerText = "1";
+  document.getElementById("modalSpecialNotes").value = "";
+
+  // Renderizar Adicionales
+  const adContainer = document.getElementById("adicionalesContainer");
+  adContainer.innerHTML = ADICIONALES_LIST.map(ad => `
+    <label class="option-row">
+      <div class="option-left">
+        <input type="checkbox" name="modalAdicional" value="${ad.id}" data-name="${ad.name}" data-price="${ad.price}" onchange="recalcModalTotal()">
+        <span>${ad.name}</span>
+      </div>
+      <span class="option-price">+${ad.price.toLocaleString("es-CO")}</span>
+    </label>
+  `).join("");
+
+  // Renderizar Salsas
+  const salsasContainer = document.getElementById("salsasContainer");
+  salsasContainer.innerHTML = SALSAS_LIST.map((salsa, idx) => `
+    <label class="salsa-chip">
+      <input type="checkbox" name="modalSalsa" value="${salsa}" ${idx === 0 || idx === 1 ? 'checked' : ''} onchange="recalcModalTotal()">
+      <span>${salsa}</span>
+    </label>
+  `).join("");
+
+  // Reset chips de notas
+  document.querySelectorAll(".quick-chip").forEach(c => c.classList.remove("selected"));
+
+  recalcModalTotal();
+  document.getElementById("productModal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+  document.getElementById("productModal").style.display = "none";
+  document.body.style.overflow = "auto";
+  activeModalProduct = null;
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target.id === "productModal") {
+    closeProductModal();
+  }
+}
+
+function changeModalQty(delta) {
+  modalQuantity = Math.max(1, modalQuantity + delta);
+  document.getElementById("modalQtyDisplay").innerText = modalQuantity;
+  recalcModalTotal();
+}
+
+function toggleQuickNote(btn, noteText) {
+  if (selectedQuickNotes.has(noteText)) {
+    selectedQuickNotes.delete(noteText);
+    btn.classList.remove("selected");
+  } else {
+    selectedQuickNotes.add(noteText);
+    btn.classList.add("selected");
+  }
+}
+
+function recalcModalTotal() {
+  if (!activeModalProduct) return;
+
+  let unitTotal = activeModalProduct.price;
+
+  // Sumar adicionales seleccionados
+  const checkedAds = document.querySelectorAll('input[name="modalAdicional"]:checked');
+  checkedAds.forEach(input => {
+    unitTotal += parseInt(input.dataset.price, 10);
+  });
+
+  const total = unitTotal * modalQuantity;
+  document.getElementById("modalTotalCalc").innerText = `${total.toLocaleString("es-CO")}`;
+}
+
+// Confirmar y Agregar al Carrito
+function confirmAddToCart() {
+  if (!activeModalProduct) return;
+
+  const checkedAds = Array.from(document.querySelectorAll('input[name="modalAdicional"]:checked')).map(i => ({
+    name: i.dataset.name,
+    price: parseInt(i.dataset.price, 10)
+  }));
+
+  const checkedSalsas = Array.from(document.querySelectorAll('input[name="modalSalsa"]:checked')).map(i => i.value);
+
+  const customNotes = document.getElementById("modalSpecialNotes").value.trim();
+  const allNotes = Array.from(selectedQuickNotes);
+  if (customNotes) allNotes.push(customNotes);
+
+  let itemUnitPrice = activeModalProduct.price;
+  checkedAds.forEach(a => { itemUnitPrice += a.price; });
+
+  const cartItem = {
+    cartItemId: Date.now().toString(),
+    productId: activeModalProduct.id,
+    name: activeModalProduct.name,
+    basePrice: activeModalProduct.price,
+    unitPrice: itemUnitPrice,
+    quantity: modalQuantity,
+    adicionales: checkedAds,
+    salsas: checkedSalsas,
+    notes: allNotes
+  };
+
+  cart.push(cartItem);
+  saveCart();
+  closeProductModal();
+  updateCartUI();
+  openCartDrawer();
+}
+
+// GestiÃ³n del Carrito
+function saveCart() {
+  localStorage.setItem("alejo_killa_cart", JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.quantity), 0);
+
+  document.getElementById("cartCountBadge").innerText = totalCount;
+  document.getElementById("mobileCartCount").innerText = totalCount;
+  document.getElementById("mobileCartTotal").innerText = `${subtotal.toLocaleString("es-CO")}`;
+
+  const list = document.getElementById("cartItemsList");
+
+  if (cart.length === 0) {
+    list.innerHTML = `
+      <div class="empty-cart-msg">
+        <p style="font-size: 2.2rem; margin-bottom: 8px;">ðŸ›’</p>
+        <h4>Tu carrito estÃ¡ vacÃ­o</h4>
+        <p>Selecciona tus comidas rÃ¡pidas favoritas para armar tu pedido.</p>
+      </div>
+    `;
+  } else {
+    list.innerHTML = cart.map(item => `
+      <div class="cart-item-card">
+        <div class="cic-top">
+          <span class="cic-name">${item.quantity}x ${item.name}</span>
+          <span class="cic-price">${(item.unitPrice * item.quantity).toLocaleString("es-CO")}</span>
+        </div>
+        <div class="cic-details">
+          ${item.adicionales.length > 0 ? `<div><strong>Adicionales:</strong> ${item.adicionales.map(a => a.name).join(", ")}</div>` : ''}
+          ${item.salsas.length > 0 ? `<div><strong>Salsas:</strong> ${item.salsas.join(", ")}</div>` : ''}
+          ${item.notes.length > 0 ? `<div><strong>Notas:</strong> ${item.notes.join(" Â· ")}</div>` : ''}
+        </div>
+        <div class="cic-bottom">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">${item.unitPrice.toLocaleString("es-CO")} c/u</span>
+          <button class="cic-delete" onclick="removeCartItem('${item.cartItemId}')">Eliminar</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  updateDeliveryCalc();
+}
+
+function removeCartItem(cartItemId) {
+  cart = cart.filter(i => i.cartItemId !== cartItemId);
+  saveCart();
+  updateCartUI();
+}
+
+// CÃ¡lculo de Domicilio o Recogida en Cocina Oculta
+function updateDeliveryCalc() {
+  const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.quantity), 0);
+  const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "delivery";
+  const neighborhoodSection = document.getElementById("neighborhoodSection");
+  const deliveryFeeRow = document.getElementById("deliveryFeeRow");
+
+  let deliveryFee = 0;
+
+  if (orderType === "delivery") {
+    neighborhoodSection.style.display = "block";
+    deliveryFeeRow.style.display = "flex";
+    const select = document.getElementById("neighborhoodSelect");
+    deliveryFee = parseInt(select.value, 10) || 5000;
+    document.getElementById("cartDeliveryVal").innerText = `${deliveryFee.toLocaleString("es-CO")}`;
+  } else {
+    neighborhoodSection.style.display = "none";
+    deliveryFeeRow.style.display = "none";
+  }
+
+  const grandTotal = subtotal + deliveryFee;
+  document.getElementById("cartSubtotalVal").innerText = `${subtotal.toLocaleString("es-CO")}`;
+  document.getElementById("cartGrandTotalVal").innerText = `${grandTotal.toLocaleString("es-CO")}`;
+}
+
+// Control del Drawer del Carrito
+function openCartDrawer() {
+  document.getElementById("cartDrawerOverlay").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeCartDrawer() {
+  document.getElementById("cartDrawerOverlay").style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+function closeCartOnOverlay(e) {
+  if (e.target.id === "cartDrawerOverlay") {
+    closeCartDrawer();
+  }
+}
+
+// EnvÃ­o Estructurado Directo a WhatsApp (Checkout Sin FricciÃ³n)
+function sendOrderToWhatsApp() {
+  if (cart.length === 0) {
+    alert("Â¡Tu carrito estÃ¡ vacÃ­o! Por favor agrega al menos un plato a tu pedido.");
+    return;
+  }
+
+  const custName = document.getElementById("custName").value.trim();
+  const custAddress = document.getElementById("custAddress").value.trim();
+  const custPayment = document.getElementById("custPayment").value;
+  const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "delivery";
+
+  if (!custName) {
+    alert("Por favor ingresa tu Nombre para el pedido.");
+    document.getElementById("custName").focus();
+    return;
+  }
+
+  if (orderType === "delivery" && !custAddress) {
+    alert("Por favor ingresa tu DirecciÃ³n de entrega (Barrio, Calle, Torre/Apto).");
+    document.getElementById("custAddress").focus();
+    return;
+  }
+
+  const neighborhoodSelect = document.getElementById("neighborhoodSelect");
+  const neighborhoodName = neighborhoodSelect.options[neighborhoodSelect.selectedIndex].getAttribute("data-name") || "Barranquilla";
+  const deliveryFee = orderType === "delivery" ? parseInt(neighborhoodSelect.value, 10) : 0;
+  const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.quantity), 0);
+  const grandTotal = subtotal + deliveryFee;
+
+  // ConstrucciÃ³n del mensaje para WhatsApp
+  let msg = `ðŸ‘¨â€ðŸ³ *NUEVO PEDIDO Â· ALEJO FAST FOOD KILLA*\n`;
+  msg += `_Cocina Oculta Barranquilla_\n`;
+  msg += `--------------------------------------\n`;
+  msg += `ðŸ‘¤ *Cliente:* ${custName}\n`;
+  msg += `ðŸ›µ *Modalidad:* ${orderType === 'delivery' ? 'Domicilio a Casa' : 'ðŸ¥¡ Recoger en Cocina Oculta'}\n`;
+  if (orderType === 'delivery') {
+    msg += `ðŸ“ *Barrio:* ${neighborhoodName}\n`;
+    msg += `ðŸ  *DirecciÃ³n:* ${custAddress}\n`;
+  }
+  msg += `ðŸ’³ *MÃ©todo de Pago:* ${custPayment}\n`;
+  msg += `--------------------------------------\n`;
+  msg += `ðŸ“‹ *DETALLE DEL PEDIDO:*\n\n`;
+
+  cart.forEach((item, index) => {
+    msg += `${index + 1}. *${item.quantity}x ${item.name}* - ${(item.unitPrice * item.quantity).toLocaleString("es-CO")}\n`;
+    if (item.adicionales && item.adicionales.length > 0) {
+      msg += `   âž• _Adicionales:_ ${item.adicionales.map(a => `${a.name} (+${a.price.toLocaleString("es-CO")})`).join(", ")}\n`;
+    }
+    if (item.salsas && item.salsas.length > 0) {
+      msg += `   ðŸ¥£ _Salsas:_ ${item.salsas.join(", ")}\n`;
+    }
+    if (item.notes && item.notes.length > 0) {
+      msg += `   ðŸ“ _Notas:_ ${item.notes.join(" Â· ")}\n`;
+    }
+    msg += `\n`;
+  });
+
+  msg += `--------------------------------------\n`;
+  msg += `Subtotal Platos: ${subtotal.toLocaleString("es-CO")}\n`;
+  if (orderType === 'delivery') {
+    msg += `Tarifa Domicilio (${neighborhoodName}): ${deliveryFee.toLocaleString("es-CO")}\n`;
+  }
+  msg += `ðŸ”¥ *TOTAL A PAGAR: ${grandTotal.toLocaleString("es-CO")}*\n`;
+  msg += `--------------------------------------\n`;
+  msg += `_Por favor confirmar el tiempo estimado de entrega y recepciÃ³n del pedido. Â¡Muchas gracias!_`;
+
+  const encodedMsg = encodeURIComponent(msg);
+  const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMsg}`;
+
+  // Abrir WhatsApp en nueva pestaÃ±a o app
+  window.open(whatsappUrl, "_blank");
+}
+
+</script>
 </body>
 </html>
+
