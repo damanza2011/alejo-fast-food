@@ -278,7 +278,10 @@ function renderProducts() {
   grid.innerHTML = filtered.map(prod => `
     <div class="product-card" onclick="openProductModal('${prod.id}')">
       <div class="card-image-box">
-        <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+        <span style="font-size: 3.5rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">
+          ${prod.category === 'salchipapas' ? '🍟' : prod.category === 'perros' ? '🌭' : prod.category === 'hamburguesas' ? '🍔' : prod.category === 'chuzos' ? '🌽' : prod.category === 'patacones' ? '🍌' : '🥤'}
+        </span>
+        <img src="${prod.image}" alt="${prod.name}" loading="lazy" style="position: absolute; top:0; left:0;" onerror="this.remove()">
         <span class="card-badge ${prod.badge.includes('La Más') ? 'gold' : ''}">${prod.badge}</span>
       </div>
       <div class="card-content">
