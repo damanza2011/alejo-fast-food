@@ -27,7 +27,7 @@ if "%opc%"=="1" (
 )
 
 if "%opc%"=="2" (
-    call npx vercel --prod
+    call npx vercel --scope adso-tic --prod --yes
     pause
     exit /b
 )

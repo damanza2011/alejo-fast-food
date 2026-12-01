@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   let reqPath = req.url.split('?')[0];
   if (reqPath === '/') reqPath = '/index.html';
 
-  const filePath = path.join(__dirname, reqPath);
+  const filePath = path.join(__dirname, '..', reqPath);
   const ext = path.extname(filePath).toLowerCase();
 
   fs.stat(filePath, (err, stats) => {
@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log('====================================================');
-  console.log(` ALEJO FAST FOOD KILLA (Cocina Oculta Barranquilla) `);
+  console.log(' ALEJO FAST FOOD KILLA (Cocina Oculta Barranquilla) ');
   console.log(` Servidor local activo en: http://localhost:${PORT} `);
   console.log('====================================================');
 });
